@@ -9,7 +9,7 @@
 | `melon-help` | `#melon-help` | 内容型插件：Melon 开发文档，共八章，以及一组 AI 技能。它没有自己的进程。 |
 | `ai-claude` | `#plugin-ai-claude` | Claude Code 命令行工具的集成，支持多个会话。需要本机已安装 Claude Code 命令行工具。 |
 
-让 Melon 移动端访问本地宿主的官方插件不开源，所以不在这个仓库里。
+让 Melon 移动端访问本地宿主的官方插件 Cloud Tunnel 不开源，所以不在这个仓库里；编译好的包在 [melon-remote](https://github.com/melon-work/melon-remote) 发布。
 
 ## 环境要求
 

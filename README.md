@@ -9,7 +9,7 @@ Official plugins for [Melon Work](https://github.com/melon-work/melon) that are 
 | `melon-help` | `#melon-help` | Content plugin: the Melon developer documentation in eight chapters, and a set of AI skills. It has no process of its own. |
 | `ai-claude` | `#plugin-ai-claude` | Integration of the Claude Code CLI, with support for several sessions. It expects the Claude Code CLI to be installed. |
 
-The official plugin that lets the mobile app reach a local Melon host is not open source, so it is not in this repository.
+Cloud Tunnel, the official plugin that lets the mobile app reach a local Melon host, is not open source, so it is not in this repository. Its compiled packages are released at [melon-remote](https://github.com/melon-work/melon-remote).
 
 ## Requirements
 
