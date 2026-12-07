@@ -11,6 +11,10 @@ Official plugins for [Melon Work](https://github.com/melon-work/melon) that are 
 
 Cloud Tunnel, the official plugin that lets the mobile app reach a local Melon host, is not open source, so it is not in this repository. Its compiled packages are released at [melon-remote](https://github.com/melon-work/melon-remote).
 
+## Install
+
+In Melon, install them from the plugin market. Melon Help also ships with the desktop builds on [melon](https://github.com/melon-work/melon/releases). The plugin packages are attached to this repository's [Releases](https://github.com/melon-work/melon-plugins/releases).
+
 ## Requirements
 
 - A running Melon host. Take it from the desktop builds on [melon](https://github.com/melon-work/melon/releases), or from the standalone host builds on [melon-core](https://github.com/melon-work/melon-core).

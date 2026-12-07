@@ -11,6 +11,10 @@
 
 让 Melon 移动端访问本地宿主的官方插件 Cloud Tunnel 不开源，所以不在这个仓库里；编译好的包在 [melon-remote](https://github.com/melon-work/melon-remote) 发布。
 
+## 安装
+
+在 Melon 的插件市场里安装。Melon Help 也随 [melon](https://github.com/melon-work/melon/releases) 发布的桌面构建一起自带。插件包挂在本仓库的 [Releases](https://github.com/melon-work/melon-plugins/releases)。
+
 ## 环境要求
 
 - 一个正在运行的 Melon 宿主。可以取 [melon](https://github.com/melon-work/melon/releases) 发布的桌面构建，也可以取 [melon-core](https://github.com/melon-work/melon-core) 发布的单独宿主包。
