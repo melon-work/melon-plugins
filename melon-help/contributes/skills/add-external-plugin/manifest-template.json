@@ -1,0 +1,48 @@
+{
+  "id": "#my-plugin",
+  "name": "My Plugin",
+  "version": "0.1.0",
+  "description": "插件一句话描述",
+  "type": "plugin-stdio",
+  "start_order": 100,
+  "enabled": true,
+  "provides": {
+    "requests": [
+      {
+        "method": "my/echo",
+        "description": "回显参数",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string", "description": "可选回显文本" }
+          }
+        },
+        "nodeable": true
+      }
+    ],
+    "notifications": [
+      {
+        "method": "initialized",
+        "direction": "inbound",
+        "description": "宿主通知插件初始化完成",
+        "schema": { "type": "object", "properties": {} }
+      },
+      {
+        "method": "my/onChanged",
+        "direction": "outbound",
+        "description": "插件发布状态变化通知",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "value": { "type": "string", "description": "变化后的值" }
+          },
+          "required": ["value"]
+        }
+      }
+    ]
+  },
+  "requires": [
+    { "target": "#core-config", "methods": ["config/get", "config/set"], "description": "自有配置存取" }
+  ],
+  "config": { "executable": "./target/debug/my-plugin", "args": [], "env": {} }
+}

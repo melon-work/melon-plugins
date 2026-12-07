@@ -1,0 +1,21 @@
+[package]
+name = "ai-claude"
+version = "0.4.0"
+edition = "2021"
+description = "Melon Work external plugin: Claude Code CLI integration (multi-session)"
+
+[dependencies]
+melon-protocol = { path = "../../melon-rpc/rust/melon-protocol" }
+melon-rpc = { path = "../../melon-rpc/rust/melon-rpc" }
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+which = "6"
+bytes = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+home = "0.5"
+dashmap = "6"
+futures = "0.3"

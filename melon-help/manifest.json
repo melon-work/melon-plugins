@@ -1,0 +1,38 @@
+{
+  "id": "#melon-help",
+  "name": "Melon Help",
+  "version": "1.0.0",
+  "description": "Melon Work 开发文档（docs 域 8 章）与 AI 操作技能（skills 域）——内容型插件（plugin-static）样板",
+  "type": "plugin-static",
+  "config": {},
+  "contributionPoints": ["docs"],
+  "contributionDir": "./contributes",
+  "ui": {
+    "views": [
+      {
+        "id": "help-docs",
+        "title": "文档",
+        "icon": "📖",
+        "singleton": true,
+        "closable": true,
+        "defaultTarget": "main",
+        "showHeader": true,
+        "component": "help/HelpDocsView.vue"
+      }
+    ],
+    "commands": [
+      {
+        "id": "open-help-docs",
+        "title": "打开开发文档",
+        "openView": "#melon-help/help-docs"
+      }
+    ],
+    "titleBar": {
+      "menus": {
+        "help": [
+          { "title": "文档", "command": "open-help-docs" }
+        ]
+      }
+    }
+  }
+}

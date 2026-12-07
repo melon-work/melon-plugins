@@ -1,0 +1,635 @@
+{
+  "id": "#plugin-ai-claude",
+  "name": "Claude Code AI",
+  "version": "0.4.0",
+  "description": "Claude Code CLI integration (multi-session)",
+  "type": "plugin-stdio",
+  "start_order": 100,
+  "enabled": true,
+  "dependencies": [
+    "#core-config",
+    "#core-workspace"
+  ],
+  "provides": {
+    "requests": [
+      {
+        "method": "ai/listSessions",
+        "description": "列出指定工作区的 Claude 会话。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "rootPath": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "rootPath"
+          ]
+        }
+      },
+      {
+        "method": "ai/newSession",
+        "description": "创建 Claude 会话；rootPath 通常由客户端工作区反查。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "permissionMode": {
+              "type": "string"
+            },
+            "effort": {
+              "type": "string"
+            },
+            "isolation": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "method": "ai/resumeSession",
+        "description": "恢复已有 Claude 会话。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string"
+            },
+            "rootPath": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "rootPath"
+          ]
+        }
+      },
+      {
+        "method": "ai/sendMessage",
+        "description": "向 Claude 会话发送消息。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "mentions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "message"
+          ]
+        }
+      },
+      {
+        "method": "ai/updateSettings",
+        "description": "更新会话的模型、权限模式或思考强度。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "permissionMode": {
+              "type": "string"
+            },
+            "effort": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claudeSessionId"
+          ]
+        }
+      },
+      {
+        "method": "ai/cancel",
+        "description": "取消 Claude 会话当前执行。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claudeSessionId"
+          ]
+        }
+      },
+      {
+        "method": "ai/closeSession",
+        "description": "关闭 Claude 会话运行句柄。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claudeSessionId"
+          ]
+        }
+      },
+      {
+        "method": "ai/deleteSession",
+        "description": "删除工作区中的 Claude 会话。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string"
+            },
+            "rootPath": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "rootPath"
+          ]
+        }
+      },
+      {
+        "method": "ai/renameSession",
+        "description": "重命名 Claude 会话。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string"
+            },
+            "rootPath": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "rootPath",
+            "title"
+          ]
+        }
+      },
+      {
+        "method": "ai/listProviders",
+        "description": "列出可用的 AI 提供方。",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "method": "ai/getMessages",
+        "description": "分页读取 Claude 会话消息。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string"
+            },
+            "rootPath": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer"
+            },
+            "before": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "rootPath"
+          ]
+        }
+      },
+      {
+        "method": "ai/runOnce",
+        "description": "执行一次性 Claude 调用并返回结构化 verdict。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "callId": {
+              "type": "string"
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "rootPath": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "permissionMode": {
+              "type": "string"
+            },
+            "effort": {
+              "type": "string"
+            },
+            "timeoutMs": {
+              "type": "integer"
+            },
+            "outputSchema": {},
+            "retry": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "callId",
+            "prompt",
+            "rootPath"
+          ]
+        }
+      },
+      {
+        "method": "ai/cancelRunOnce",
+        "description": "按 callId 取消一次性 Claude 调用。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "callId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "callId"
+          ]
+        }
+      },
+      {
+        "method": "ai/worktreeDiff",
+        "description": "查看隔离 worktree 会话的改动。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string"
+            },
+            "rootPath": {
+              "type": "string"
+            },
+            "conflictStrategy": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "rootPath"
+          ]
+        }
+      },
+      {
+        "method": "ai/mergeWorktree",
+        "description": "合并隔离 worktree 会话的改动。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string"
+            },
+            "rootPath": {
+              "type": "string"
+            },
+            "conflictStrategy": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "rootPath"
+          ]
+        }
+      },
+      {
+        "method": "ai/approveAndRetry",
+        "description": "权限被拒后切换权限模式并重试。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string"
+            },
+            "permissionMode": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "permissionMode"
+          ]
+        }
+      }
+    ],
+    "notifications": [
+      {
+        "method": "initialized",
+        "direction": "inbound",
+        "description": "生命周期：插件初始化完成，可开始读取配置和恢复状态。",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "method": "ai/onCompleted",
+        "direction": "outbound",
+        "description": "Claude 会话本轮执行完成。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "usage": {},
+            "interrupted": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "usage",
+            "interrupted"
+          ]
+        }
+      },
+      {
+        "method": "ai/onDiff",
+        "direction": "outbound",
+        "description": "Claude 编辑或写入工具产生文件差异。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "filePath": {
+              "type": "string"
+            },
+            "original": {
+              "type": "string"
+            },
+            "modified": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "filePath",
+            "original",
+            "modified"
+          ]
+        }
+      },
+      {
+        "method": "ai/onError",
+        "direction": "outbound",
+        "description": "Claude 进程、流解析或控制请求发生错误。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "code": {
+              "type": "integer"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "code",
+            "message"
+          ]
+        }
+      },
+      {
+        "method": "ai/onMessage",
+        "direction": "outbound",
+        "description": "转发 Claude 结构化消息。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "type": "string"
+            },
+            "content": {}
+          },
+          "required": [
+            "claudeSessionId",
+            "type",
+            "content"
+          ]
+        }
+      },
+      {
+        "method": "ai/onPermissionDenied",
+        "direction": "outbound",
+        "description": "Claude 工具调用被权限模式拒绝。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "toolName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "toolUseId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "message": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "toolName",
+            "toolUseId",
+            "message"
+          ]
+        }
+      },
+      {
+        "method": "ai/onSessionClosed",
+        "direction": "outbound",
+        "description": "Claude 会话进程退出。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claudeSessionId",
+            "reason"
+          ]
+        }
+      },
+      {
+        "method": "ai/onSettings",
+        "direction": "outbound",
+        "description": "Claude 会话模型或权限模式已变化。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "permissionMode": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "claudeSessionId"
+          ]
+        }
+      },
+      {
+        "method": "ai/onSessionCreated",
+        "direction": "outbound",
+        "description": "工作区中创建了新的 Claude 会话。",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claudeSessionId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "claudeSessionId"
+          ]
+        }
+      }
+    ]
+  },
+  "requires": [
+    {
+      "target": "#core-config",
+      "methods": [
+        "config/get",
+        "config/set"
+      ],
+      "description": "会话元数据持久化（private scope 按 source 隔离）"
+    },
+    {
+      "target": "#core-workspace",
+      "methods": [
+        "workspace/getClientWorkspace",
+        "workspace/notifyProject"
+      ],
+      "description": "newSession 取权威 rootPath；AI 通知按 rootPath 定向投递客户端"
+    }
+  ],
+  "config": {
+    "executable": "./target/debug/ai-claude",
+    "args": [],
+    "env": {
+      "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}",
+      "MELON_CLAUDE": "${MELON_CLAUDE}",
+      "CLAUDE_CONFIG_DIR": "${CLAUDE_CONFIG_DIR}"
+    }
+  },
+  "ui": {
+    "commands": [
+      {
+        "id": "newSession",
+        "title": "新建会话",
+        "category": "AI",
+        "method": "ai/newSession",
+        "params": {}
+      }
+    ],
+    "leftIconBar": {
+      "top": [
+        {
+          "id": "ai-sessions",
+          "icon": "💬",
+          "title": "AI 会话",
+          "action": "view:ai-sessions",
+          "order": 41
+        }
+      ]
+    },
+    "titleBar": {
+      "menus": {
+        "tools": [
+          {
+            "command": "newSession",
+            "group": "ai"
+          }
+        ]
+      }
+    },
+    "contextMenus": {
+      "view/ai-sessions/item/context": [
+        {
+          "command": "newSession",
+          "group": "9_plugin"
+        }
+      ],
+      "view/ai-sessions/context": [
+        {
+          "command": "newSession",
+          "group": "0_new"
+        }
+      ]
+    }
+  }
+}
